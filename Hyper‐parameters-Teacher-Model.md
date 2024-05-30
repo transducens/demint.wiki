@@ -50,5 +50,21 @@
 - Maximum Gradient Norm: 1.0
   -  It  is a parameter used to clip gradients during training to prevent them from becoming excessively large, which can destabilize the training process. By setting a maximum gradient norm, you ensure that the gradient updates remain within a controlled range, leading to more stable and effective training. This technique is particularly useful when fine-tuning large models like Llama3-8B, especially when combined with other strategies like learning rate scheduling and gradient accumulation. A common value for the maximum gradient norm is around 1.0, but this can be adjusted based on the specific needs of your training process.
 
-- Max samples: 100000
-  - Given our dataset (TheBigSix), each sample is a "conversations" between teacher and student. Also with "system" value.
+- Max samples: 100000 
+  - Given our dataset (TheBigSix), each sample is a "conversations" between teacher and student. Including the "system" value. In total we have 89.664 samples.
+
+- Compute type: fp32 (fp16, bf16, fp32, pure_bf16)
+  - The compute type determines the precision of floating-point operations used during the training of the model. This affects how calculations are performed on the model's parameters.
+  - FP16: (Half-Precision Floating Point): Uses 16-bit floating-point numbers to reduce memory usage and increase computation speed on compatible hardware.
+  - BF16: (Brain Floating Point): Uses 16-bit floating-point numbers but with a larger exponent range than FP16, offering better numerical stability.
+  - FP32: (Single-Precision Floating Point): Uses 32-bit floating-point numbers, providing high numerical precision and stability.
+  - Pure BF16: Similar to BF16 but ensures that all operations are performed using BF16 precision without fallback to FP32.
+  - Difference with Quantization: 
+    - Quantization: Applies to how model weights and activations are stored and used, primarily affecting the inference phase but also sometimes the training phase.
+    - Compute Type: Refers to the precision used for arithmetic operations during training and inference.
+
+- Cutoff length: 3500
+  - It specifies the maximum number of tokens for each input sequence during training or inference. It helps manage computational efficiency and memory usage by ensuring consistent input sizes. In the "TheBigSix" the biggest conversation has 177588 words that is too much. Only 5 conversations are that huge, so removing those 5 the biggest conversation has 2394 words. The longest conversations have 67926, 102975, 105268, 160137, 177588 words.
+  - The decided cutoff
+
+
