@@ -1,10 +1,10 @@
 # Llama Factory
 
-### Model: Llama3-8B
+- Model: Llama3-8B
 
-### Dataset: TheBigSix (TSCC v2, CIMA, Conversational Uptake, Multicultural classrom discourse dataset, MathDIAL, ClariQ)
+- Dataset: TheBigSix (TSCC v2, CIMA, Conversational Uptake, Multicultural classrom discourse dataset, MathDIAL, ClariQ)
 
-### Fine Tuning Method: Lora (Full, Freeze, Lora)
+- Fine Tuning Method: Lora (Full, Freeze, Lora)
   - Full: Full fine-tuning involves updating all model parameters during training.
   - Freeze: Freezing certain layers (typically lower layers) and only training the top layers. This reduces computational cost and avoids overfitting to some extent.
   - Lora: LoRA involves adding trainable low-rank matrices to the model’s weights, which allows efficient fine-tuning by updating a small number of parameters.
