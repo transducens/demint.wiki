@@ -4,6 +4,8 @@ Go to the root directory `demint`.
 ## Download audio from YouTube
 
 ### Way 1
+Download directly the audio from YouTube (internally gets converted using ffmpeg) and it gets stored in 'assets/audios/', if possible with 'wav' extension.
+
 **Download audio file**
 
 ```
@@ -17,6 +19,8 @@ optional arguments:
 ```
 
 ### Way 2
+Download the video from YouTube and store it in 'assets/videos/'. Then extract the audio of all the videos from the directory 'assets/videos/' and store them in 'assets/audios/' with 'wav' extension.
+
 **Download video file**
 ```
 python app/video_downloader.py
@@ -33,9 +37,15 @@ optional arguments:
 python app/extract_audio.py
 ```
 
-**Create cache files**
+## Create cache files
 
+# Way 1 (recommended)
 `bash run_pipeline.sh`
+
+# Way 2
+```
+
+```
 
 **Run application**
 
