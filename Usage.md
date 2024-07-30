@@ -1,5 +1,15 @@
-**Download video file (optional)**
+# Preparing data
+Go to the root directory `demint`
 
+## Download audio from YouTube
+
+### Way 1
+**Download audio file**
+`python app/audio_downloader.py --url {url_from_youtube} (--name {name_output_file_without_extension})`
+
+### Way 2
+**Download video file**
+**Extract audio**
 
 **Create cache files**
 
