@@ -18,7 +18,20 @@ optional arguments:
 
 ### Way 2
 **Download video file**
+```
+python app/video_downloader.py
+
+required arguments:
+    --url {url_from_youtube}
+
+optional arguments:
+    --name {name_output_file_without_extension}
+```
+
 **Extract audio**
+```
+python app/extract_audio.py
+```
 
 **Create cache files**
 
