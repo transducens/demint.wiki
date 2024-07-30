@@ -6,13 +6,15 @@ Go to the root directory `demint`.
 ### Way 1
 **Download audio file**
 
-```python app/audio_downloader.py
+```
+python app/audio_downloader.py
 
 required arguments:
     --url {url_from_youtube}
 
 optional arguments:
-    --name {name_output_file_without_extension}```
+    --name {name_output_file_without_extension}
+```
 
 ### Way 2
 **Download video file**
