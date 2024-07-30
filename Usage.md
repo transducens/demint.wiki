@@ -8,7 +8,7 @@ Download directly the audio from YouTube (internally gets converted using ffmpeg
 
 **Download audio file**
 
-```
+```bash
 python app/audio_downloader.py
 
 required arguments:
@@ -22,7 +22,7 @@ optional arguments:
 Download the video from YouTube and store it in 'assets/videos/'. Then extract the audio of all the videos from the directory 'assets/videos/' and store them in 'assets/audios/' with 'wav' extension.
 
 **Download video file**
-```
+```bash
 python app/video_downloader.py
 
 required arguments:
@@ -33,17 +33,19 @@ optional arguments:
 ```
 
 **Extract audio**
-```
+```bash
 python app/extract_audio.py
 ```
 
 ## Create cache files
 
 ### Way 1 (recommended)
-`bash run_pipeline.sh`
+```bash
+bash run_pipeline.sh
+```
 
 ### Way 2
-```
+```bash
 # Extract the audios
 # From assets/videos/ to assets/audios/
 python app/extract_audio.py
