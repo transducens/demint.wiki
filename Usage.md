@@ -43,7 +43,7 @@ python app/extract_audio.py
 `bash run_pipeline.sh`
 
 ### Way 2
-```bash
+```
 # Extract the audios
 # From assets/videos/ to assets/audios/
 python app/extract_audio.py
