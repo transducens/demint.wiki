@@ -1,7 +1,7 @@
 # Preparing data
 Go to the root directory `demint`.
 
-## Download audio from YouTube
+## Download audio from YouTube (optional)
 
 ### Way 1
 Download directly the audio from YouTube (internally gets converted using ffmpeg) and it gets stored in 'assets/audios/', if possible with 'wav' extension.
@@ -39,12 +39,38 @@ python app/extract_audio.py
 
 ## Create cache files
 
-# Way 1 (recommended)
+### Way 1 (recommended)
 `bash run_pipeline.sh`
 
-# Way 2
+### Way 2
 ```
+# Extract the audios
+# From assets/videos/ to assets/audios/
+python app/extract_audio.py
 
+# Diarize the audios
+# From assets/audios/ to cache/diarized_audios/
+python app/diarize_audio.py
+
+# Transcribe the audios
+# From cache/diarized_audios/ to cache/diarized_transcripts/
+python app/whisper.py
+
+# Extract the sentences of the transcript
+# From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
+python app/prepare_sentences.py
+
+# Extract the errors from the sentences
+# From cache/raw_sorted_sentence_collection/ to cache/errant_all_evaluation/
+python app/obtain_errors.py
+
+# Explain the errors for each sentence
+# From cache/errant_all_evaluation/ to cache/explained_sentences/
+python app/explain_sentences.py
+
+# Get RAG (Retrieval-Augmented Generation )data for each sentence
+# From cache/explained_sentences/ to cache/rag_sentences/
+python app/rag_sentences.py
 ```
 
 **Run application**
