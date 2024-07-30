@@ -60,19 +60,19 @@ python app/whisper.py
 
 # Extract the sentences of the transcript
 # From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
-python app/prepare_sentences.py
+python -m app.prepare_sentences
 
 # Extract the errors from the sentences
 # From cache/raw_sorted_sentence_collection/ to cache/errant_all_evaluation/
-python app/obtain_errors.py
+python -m app.obtain_errors
 
 # Explain the errors for each sentence
 # From cache/errant_all_evaluation/ to cache/explained_sentences/
-python app/explain_sentences.py
+python -m app.explain_sentences
 
 # Get RAG (Retrieval-Augmented Generation )data for each sentence
 # From cache/explained_sentences/ to cache/rag_sentences/
-python app/rag_sentences.py
+python -m app/rag_sentences
 ```
 
 **Run application**
