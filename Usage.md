@@ -77,7 +77,7 @@ python -m app/rag_sentences
 
 **Run application**
 ```bash
-python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--log LOG]
+python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
 
 required arguments:
     --conver {name_of_the_conversation}
@@ -86,7 +86,7 @@ optional arguments:
     -h, --help # Prints the help message
     --speaker {speaker_name} # Sets what speaker you want to execute the conversation with
     --port {server_port} # Sets the port for communication with the server
-    --log {1 or 0} # Sets if the conversation will be logged, 1 for True and 0 for False
+    --no_log # If called, the chatbot conversation won't be saved.
 ```
 
 **Clean the cache files**
