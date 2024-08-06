@@ -165,6 +165,8 @@
 
 
 ## All hyper-parameters for training
+
+```
 - model_name_or_path MODEL_NAME_OR_PATH
                       Path to the model weight or identifier from
                       huggingface.co/models or modelscope.cn/models.
@@ -1014,10 +1016,11 @@
 - length_penalty LENGTH_PENALTY
                       Exponential penalty to the length that is used with
                       beam-based generation. (default: 1.0)
+´´´
 
+## All parameters for exporting/merging models
 
-## Al parameters for exporting/merging models
-
+``
 - help            show this help message and exit
 - model_name_or_path MODEL_NAME_OR_PATH
                         Path to the model weight or identifier from huggingface.co/models or modelscope.cn/models. (default: None)
@@ -1264,7 +1267,7 @@
                         The parameter for repetition penalty. 1.0 means no penalty. (default: 1.0)
 - length_penalty LENGTH_PENALTY
                         Exponential penalty to the length that is used with beam-based generation. (default: 1.0)
-
+``
 
 ***
 
