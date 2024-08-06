@@ -1,6 +1,8 @@
 # Llama Factory
 
 ## Important hyper-parameters
+***
+
 
 - Model: Llama3-8B
 
@@ -1014,7 +1016,7 @@
                       beam-based generation. (default: 1.0)
 
 
-## Al options for exporting/merging models
+## Al parameters for exporting/merging models
 
 - help            show this help message and exit
 - model_name_or_path MODEL_NAME_OR_PATH
@@ -1262,3 +1264,303 @@
                         The parameter for repetition penalty. 1.0 means no penalty. (default: 1.0)
 - length_penalty LENGTH_PENALTY
                         Exponential penalty to the length that is used with beam-based generation. (default: 1.0)
+
+
+***
+
+## All parameters for inference
+
+```plaintext
+- model_name_or_path MODEL_NAME_OR_PATH
+                        Path to the model weight or identifier from huggingface.co/models or modelscope.cn/models. (default: None)
+- adapter_name_or_path ADAPTER_NAME_OR_PATH
+                        Path to the adapter weight or identifier from huggingface.co/models. Use commas to separate multiple adapters. (default: None)
+- adapter_folder ADAPTER_FOLDER
+                        The folder containing the adapter weights to load. (default: None)
+- cache_dir CACHE_DIR
+                        Where to store the pre-trained models downloaded from huggingface.co or modelscope.cn. (default: None)
+- use_fast_tokenizer [USE_FAST_TOKENIZER]
+                        Whether or not to use one of the fast tokenizer (backed by the tokenizers library). (default: True)
+- no_use_fast_tokenizer
+                        Whether or not to use one of the fast tokenizer (backed by the tokenizers library). (default: False)
+- resize_vocab [RESIZE_VOCAB]
+                        Whether or not to resize the tokenizer vocab and the embedding layers. (default: False)
+- split_special_tokens [SPLIT_SPECIAL_TOKENS]
+                        Whether or not the special tokens should be split during the tokenization process. (default: False)
+- new_special_tokens NEW_SPECIAL_TOKENS
+                        Special tokens to be added into the tokenizer. Use commas to separate multiple tokens. (default: None)
+- model_revision MODEL_REVISION
+                        The specific model version to use (can be a branch name, tag name or commit id). (default: main)
+- low_cpu_mem_usage [LOW_CPU_MEM_USAGE]
+                        Whether or not to use memory-efficient model loading. (default: True)
+- no_low_cpu_mem_usage
+                        Whether or not to use memory-efficient model loading. (default: False)
+- quantization_method {bitsandbytes,hqq,eetq}
+                        Quantization method to use for on-the-fly quantization. (default: bitsandbytes)
+- quantization_bit QUANTIZATION_BIT
+                        The number of bits to quantize the model using bitsandbytes. (default: None)
+- quantization_type {fp4,nf4}
+                        Quantization data type to use in int4 training. (default: nf4)
+- double_quantization [DOUBLE_QUANTIZATION]
+                        Whether or not to use double quantization in int4 training. (default: True)
+- no_double_quantization
+                        Whether or not to use double quantization in int4 training. (default: False)
+- quantization_device_map {auto}
+                        Device map used to infer the 4-bit quantized model, needs bitsandbytes>=0.43.0. (default: None)
+- rope_scaling {linear,dynamic}
+                        Which scaling strategy should be adopted for the RoPE embeddings. (default: None)
+- flash_attn {auto,disabled,sdpa,fa2}
+                        Enable FlashAttention for faster training and inference. (default: auto)
+- shift_attn [SHIFT_ATTN]
+                        Enable shift short attention (S^2-Attn) proposed by LongLoRA. (default: False)
+- mixture_of_depths {convert,load}
+                        Convert the model to mixture-of-depths (MoD) or load the MoD model. (default: None)
+- use_unsloth [USE_UNSLOTH]
+                        Whether or not to use unsloth's optimization for the LoRA training. (default: False)
+- visual_inputs [VISUAL_INPUTS]
+                        Whethor or not to use multimodal LLM that accepts visual inputs. (default: False)
+- moe_aux_loss_coef MOE_AUX_LOSS_COEF
+                        Coefficient of the auxiliary router loss in mixture-of-experts model. (default: None)
+- disable_gradient_checkpointing [DISABLE_GRADIENT_CHECKPOINTING]
+                        Whether or not to disable gradient checkpointing. (default: False)
+- upcast_layernorm [UPCAST_LAYERNORM]
+                        Whether or not to upcast the layernorm weights in fp32. (default: False)
+- upcast_lmhead_output [UPCAST_LMHEAD_OUTPUT]
+                        Whether or not to upcast the output of lm_head in fp32. (default: False)
+- train_from_scratch [TRAIN_FROM_SCRATCH]
+                        Whether or not to randomly initialize the model weights. (default: False)
+- infer_backend {huggingface,vllm}
+                        Backend engine used at inference. (default: huggingface)
+- vllm_maxlen VLLM_MAXLEN
+                        Maximum sequence (prompt + response) length of the vLLM engine. (default: 2048)
+- vllm_gpu_util VLLM_GPU_UTIL
+                        The fraction of GPU memory in (0,1) to be used for the vLLM engine. (default: 0.9)
+- vllm_enforce_eager [VLLM_ENFORCE_EAGER]
+                        Whether or not to disable CUDA graph in the vLLM engine. (default: False)
+- vllm_max_lora_rank VLLM_MAX_LORA_RANK
+                        Maximum rank of all LoRAs in the vLLM engine. (default: 32)
+- offload_folder OFFLOAD_FOLDER
+                        Path to offload model weights. (default: offload)
+- use_cache [USE_CACHE]
+                        Whether or not to use KV cache in generation. (default: True)
+- no_use_cache
+                        Whether or not to use KV cache in generation. (default: False)
+- infer_dtype {auto,float16,bfloat16,float32}
+                        Data type for model weights and activations at inference. (default: auto)
+- hf_hub_token HF_HUB_TOKEN
+                        Auth token to log in with Hugging Face Hub. (default: None)
+- ms_hub_token MS_HUB_TOKEN
+                        Auth token to log in with ModelScope Hub. (default: None)
+- export_dir EXPORT_DIR
+                        Path to the directory to save the exported model. (default: None)
+- export_size EXPORT_SIZE
+                        The file shard size (in GB) of the exported model. (default: 1)
+- export_device {cpu,auto}
+                        The device used in model export, use `auto` to accelerate exporting. (default: cpu)
+- export_quantization_bit EXPORT_QUANTIZATION_BIT
+                        The number of bits to quantize the exported model. (default: None)
+- export_quantization_dataset EXPORT_QUANTIZATION_DATASET
+                        Path to the dataset or dataset name to use in quantizing the exported model. (default: None)
+- export_quantization_nsamples EXPORT_QUANTIZATION_NSAMPLES
+                        The number of samples used for quantization. (default: 128)
+- export_quantization_maxlen EXPORT_QUANTIZATION_MAXLEN
+                        The maximum length of the model inputs used for quantization. (default: 1024)
+- export_legacy_format [EXPORT_LEGACY_FORMAT]
+                        Whether or not to save the `.bin` files instead of `.safetensors`. (default: False)
+- export_hub_model_id EXPORT_HUB_MODEL_ID
+                        The name of the repository if push the model to the Hugging Face hub. (default: None)
+- print_param_status [PRINT_PARAM_STATUS]
+                        For debugging purposes, print the status of the parameters in the model. (default: False)
+- template TEMPLATE
+                        Which template to use for constructing prompts in training and inference. (default: None)
+- dataset DATASET
+                        The name of dataset(s) to use for training. Use commas to separate multiple datasets. (default: None)
+- eval_dataset EVAL_DATASET
+                        The name of dataset(s) to use for evaluation. Use commas to separate multiple datasets. (default: None)
+- dataset_dir DATASET_DIR
+                        Path to the folder containing the datasets. (default: data)
+- cutoff_len CUTOFF_LEN
+                        The cutoff length of the tokenized inputs in the dataset. (default: 1024)
+- train_on_prompt [TRAIN_ON_PROMPT]
+                        Whether or not to disable the mask on the prompt. (default: False)
+- mask_history [MASK_HISTORY]
+                        Whether or not to mask the history and train on the last turn only. (default: False)
+- streaming [STREAMING]
+                        Enable dataset streaming. (default: False)
+- buffer_size BUFFER_SIZE
+                        Size of the buffer to randomly sample examples from in dataset streaming. (default: 16384)
+- mix_strategy {concat,interleave_under,interleave_over}
+                        Strategy to use in dataset mixing (concat/interleave) (undersampling/oversampling). (default: concat)
+- interleave_probs INTERLEAVE_PROBS
+                        Probabilities to sample data from datasets. Use commas to separate multiple datasets. (default: None)
+- overwrite_cache [OVERWRITE_CACHE]
+                        Overwrite the cached training and evaluation sets. (default: False)
+- preprocessing_num_workers PREPROCESSING_NUM_WORKERS
+                        The number of processes to use for the pre-processing. (default: None)
+- max_samples MAX_SAMPLES
+                        For debugging purposes, truncate the number of examples for each dataset. (default: None)
+- eval_num_beams EVAL_NUM_BEAMS
+                        Number of beams to use for evaluation. This argument will be passed to `model.generate` (default: None)
+- ignore_pad_token_for_loss [IGNORE_PAD_TOKEN_FOR_LOSS]
+                        Whether or not to ignore the tokens corresponding to the pad label in loss computation. (default: True)
+- no_ignore_pad_token_for_loss
+                        Whether or not to ignore the tokens corresponding to the pad label in loss computation. (default: False)
+- val_size VAL_SIZE
+                        Size of the development set, should be an integer or a float in range `[0,1)`. (default: 0.0)
+- packing PACKING
+
+
+                        Enable sequences packing in training. Will automatically enable in pre-training. (default: None)
+- neat_packing [NEAT_PACKING]
+                        Enable sequence packing without cross-attention. (default: False)
+- tool_format TOOL_FORMAT
+                        Tool format to use for constructing function calling examples. (default: None)
+- tokenized_path TOKENIZED_PATH
+                        Path to save or load the tokenized datasets. (default: None)
+- use_badam [USE_BADAM]
+                        Whether or not to use the BAdam optimizer. (default: False)
+- badam_mode {layer,ratio}
+                        Whether to use layer-wise or ratio-wise BAdam optimizer. (default: layer)
+- badam_start_block BADAM_START_BLOCK
+                        The starting block index for layer-wise BAdam. (default: None)
+- badam_switch_mode {ascending,descending,random,fixed}
+                        the strategy of picking block to update for layer-wise BAdam. (default: ascending)
+- badam_switch_interval BADAM_SWITCH_INTERVAL
+                        Number of steps to update the block for layer-wise BAdam. Use -1 to disable the block update. (default: 50)
+- badam_update_ratio BADAM_UPDATE_RATIO
+                        The ratio of the update for ratio-wise BAdam. (default: 0.05)
+- badam_mask_mode {adjacent,scatter}
+                        The mode of the mask for BAdam optimizer. `adjacent` means that the trainable parameters are adjacent to each other, `scatter` means that trainable parameters
+                        are randomly choosed from the weight. (default: adjacent)
+- badam_verbose BADAM_VERBOSE
+                        The verbosity level of BAdam optimizer. 0 for no print, 1 for print the block prefix, 2 for print trainable parameters. (default: 0)
+- use_galore [USE_GALORE]
+                        Whether or not to use the gradient low-Rank projection (GaLore). (default: False)
+- galore_target GALORE_TARGET
+                        Name(s) of modules to apply GaLore. Use commas to separate multiple modules. Use `all` to specify all the linear modules. (default: all)
+- galore_rank GALORE_RANK
+                        The rank of GaLore gradients. (default: 16)
+- galore_update_interval GALORE_UPDATE_INTERVAL
+                        Number of steps to update the GaLore projection. (default: 200)
+- galore_scale GALORE_SCALE
+                        GaLore scaling coefficient. (default: 0.25)
+- galore_proj_type {std,reverse_std,right,left,full}
+                        Type of GaLore projection. (default: std)
+- galore_layerwise [GALORE_LAYERWISE]
+                        Whether or not to enable layer-wise update to further save memory. (default: False)
+- pref_beta PREF_BETA
+                        The beta parameter in the preference loss. (default: 0.1)
+- pref_ftx PREF_FTX
+                        The supervised fine-tuning loss coefficient in DPO training. (default: 0.0)
+- pref_loss {sigmoid,hinge,ipo,kto_pair,orpo,simpo}
+                        The type of DPO loss to use. (default: sigmoid)
+- dpo_label_smoothing DPO_LABEL_SMOOTHING
+                        The robust DPO label smoothing parameter in cDPO that should be between 0 and 0.5. (default: 0.0)
+- kto_chosen_weight KTO_CHOSEN_WEIGHT
+                        The weight factor of the desirable losses in KTO training. (default: 1.0)
+- kto_rejected_weight KTO_REJECTED_WEIGHT
+                        The weight factor of the undesirable losses in KTO training. (default: 1.0)
+- simpo_gamma SIMPO_GAMMA
+                        The target reward margin term in SimPO loss. (default: 0.5)
+- ppo_buffer_size PPO_BUFFER_SIZE
+                        The number of mini-batches to make experience buffer in a PPO optimization step. (default: 1)
+- ppo_epochs PPO_EPOCHS
+                        The number of epochs to perform in a PPO optimization step. (default: 4)
+- ppo_score_norm [PPO_SCORE_NORM]
+                        Use score normalization in PPO training. (default: False)
+- ppo_target PPO_TARGET
+                        Target KL value for adaptive KL control in PPO training. (default: 6.0)
+- ppo_whiten_rewards [PPO_WHITEN_REWARDS]
+                        Whiten the rewards before compute advantages in PPO training. (default: False)
+- ref_model REF_MODEL
+                        Path to the reference model used for the PPO or DPO training. (default: None)
+- ref_model_adapters REF_MODEL_ADAPTERS
+                        Path to the adapters of the reference model. (default: None)
+- ref_model_quantization_bit REF_MODEL_QUANTIZATION_BIT
+                        The number of bits to quantize the reference model. (default: None)
+- reward_model REWARD_MODEL
+                        Path to the reward model used for the PPO training. (default: None)
+- reward_model_adapters REWARD_MODEL_ADAPTERS
+                        Path to the adapters of the reward model. (default: None)
+- reward_model_quantization_bit REWARD_MODEL_QUANTIZATION_BIT
+                        The number of bits to quantize the reward model. (default: None)
+- reward_model_type {lora,full,api}
+                        The type of the reward model in PPO training. Lora model only supports lora training. (default: lora)
+- additional_target ADDITIONAL_TARGET
+                        Name(s) of modules apart from LoRA layers to be set as trainable and saved in the final checkpoint. Use commas to separate multiple modules. (default: None)
+- lora_alpha LORA_ALPHA
+                        The scale factor for LoRA fine-tuning (default: lora_rank * 2). (default: None)
+- lora_dropout LORA_DROPOUT
+                        Dropout rate for the LoRA fine-tuning. (default: 0.0)
+- lora_rank LORA_RANK
+                        The intrinsic dimension for LoRA fine-tuning. (default: 8)
+- lora_target LORA_TARGET
+                        Name(s) of target modules to apply LoRA. Use commas to separate multiple modules. Use `all` to specify all the linear modules. (default: all)
+- loraplus_lr_ratio LORAPLUS_LR_RATIO
+                        LoRA plus learning rate ratio (lr_B / lr_A). (default: None)
+- loraplus_lr_embedding LORAPLUS_LR_EMBEDDING
+                        LoRA plus learning rate for lora embedding layers. (default: 1e-06)
+- use_rslora [USE_RSLORA]
+                        Whether or not to use the rank stabilization scaling factor for LoRA layer. (default: False)
+- use_dora [USE_DORA]
+                        Whether or not to use the weight-decomposed lora method (DoRA). (default: False)
+- pissa_init [PISSA_INIT]
+                        Whether or not to initialize a PiSSA adapter. (default: False)
+- pissa_iter PISSA_ITER
+                        The number of iteration steps performed by FSVD in PiSSA. Use -1 to disable it. (default: 16)
+- pissa_convert [PISSA_CONVERT]
+                        Whether or not to convert the PiSSA adapter to a normal LoRA adapter. (default: False)
+- create_new_adapter [CREATE_NEW_ADAPTER]
+                        Whether or not to create a new adapter with randomly initialized weight. (default: False)
+- freeze_trainable_layers FREEZE_TRAINABLE_LAYERS
+                        The number of trainable layers for freeze (partial-parameter) fine-tuning. Positive numbers mean the last n layers are set as trainable, negative numbers mean
+                        the first n layers are set as trainable. (default: 2)
+- freeze_trainable_modules FREEZE_TRAINABLE_MODULES
+                        Name(s) of trainable modules for freeze (partial-parameter) fine-tuning. Use commas to separate multiple modules. Use `all` to specify all the available
+                        modules. (default: all)
+- freeze_extra_modules FREEZE_EXTRA_MODULES
+                        Name(s) of modules apart from hidden layers to be set as trainable for freeze (partial-parameter) fine-tuning. Use commas to separate multiple modules.
+                        (default: None)
+- pure_bf16 [PURE_BF16]
+                        Whether or not to train model in purely bf16 precision (without AMP). (default: False)
+- stage {pt,sft,rm,ppo,dpo,kto}
+                        Which stage will be performed in training. (default: sft)
+- finetuning_type {lora,freeze,full}
+                        Which fine-tuning method to use. (default: lora)
+- use_llama_pro [USE_LLAMA_PRO]
+                        Whether or not to make only the parameters in the expanded blocks trainable. (default: False)
+- freeze_vision_tower [FREEZE_VISION_TOWER]
+                        Whether ot not to freeze vision tower in MLLM training. (default: True)
+- no_freeze_vision_tower
+                        Whether ot not to freeze vision tower in MLLM training. (default: False)
+- train_mm_proj_only [TRAIN_MM_PROJ_ONLY]
+                        Whether or not to train the multimodal projector for MLLM only. (default: False)
+- compute_accuracy [COMPUTE_ACCURACY]
+                        Whether or not to compute the token-level accuracy at evaluation. (default: False)
+- plot_loss [PLOT_LOSS]
+                        Whether or not to save the training loss curves. (default: False)
+- do_sample [DO_SAMPLE]
+                        Whether or not to use sampling
+
+, use greedy decoding otherwise. (default: True)
+- no_do_sample
+                        Whether or not to use sampling, use greedy decoding otherwise. (default: False)
+- temperature TEMPERATURE
+                        The value used to modulate the next token probabilities. (default: 0.95)
+- top_p TOP_P
+                        The smallest set of most probable tokens with probabilities that add up to top_p or higher are kept. (default: 0.7)
+- top_k TOP_K
+                        The number of highest probability vocabulary tokens to keep for top-k filtering. (default: 50)
+- num_beams NUM_BEAMS
+                        Number of beams for beam search. 1 means no beam search. (default: 1)
+- max_length MAX_LENGTH
+                        The maximum length the generated tokens can have. It can be overridden by max_new_tokens. (default: 1024)
+- max_new_tokens MAX_NEW_TOKENS
+                        The maximum numbers of tokens to generate, ignoring the number of tokens in the prompt. (default: 1024)
+- repetition_penalty REPETITION_PENALTY
+                        The parameter for repetition penalty. 1.0 means no penalty. (default: 1.0)
+- length_penalty LENGTH_PENALTY
+                        Exponential penalty to the length that is used with beam-based generation. (default: 1.0)
+- default_system DEFAULT_SYSTEM
+                        Default system message to use in chat completion. (default: None)
+```
