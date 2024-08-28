@@ -3,7 +3,7 @@ Go to the root directory `demint`.
 
 ## Download audio from YouTube (optional)
 
-### Way 1
+### Option 1
 Download directly the audio from YouTube (internally gets converted using ffmpeg) and it gets stored in 'assets/audios/', if possible with 'wav' extension.
 
 **Download audio file**
@@ -18,7 +18,7 @@ optional arguments:
     --name {name_output_file_without_extension}
 ```
 
-### Way 2
+### Option 2
 Download the video from YouTube and store it in 'assets/videos/'. Then extract the audio of all the videos from the directory 'assets/videos/' and store them in 'assets/audios/' with 'wav' extension.
 
 **Download video file**
@@ -39,12 +39,12 @@ python app/extract_audio.py
 
 ## Create cache files
 
-### Way 1 (recommended)
+### Option 1 (recommended)
 ```bash
 bash run_pipeline.sh
 ```
 
-### Way 2
+### Option 2
 ```bash
 # Extract the audios
 # From assets/videos/ to assets/audios/
@@ -56,7 +56,7 @@ python app/diarize_audio.py
 
 # Transcribe the audios
 # From cache/diarized_audios/ to cache/diarized_transcripts/
-python app/whisper.py
+python app/whisper_speech.py
 
 # Extract the sentences of the transcript
 # From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
