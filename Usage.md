@@ -48,15 +48,15 @@ bash run_pipeline.sh
 ```bash
 # Extract the audios
 # From assets/videos/ to assets/audios/
-python app/extract_audio.py
+python -m app.extract_audio
 
 # Diarize the audios
 # From assets/audios/ to cache/diarized_audios/
-python app/diarize_audio.py
+python -m app.diarize_audio
 
 # Transcribe the audios
 # From cache/diarized_audios/ to cache/diarized_transcripts/
-python app/whisper_speech.py
+python -m app.whisper_speech
 
 # Extract the sentences of the transcript
 # From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
