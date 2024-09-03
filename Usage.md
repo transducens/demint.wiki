@@ -75,7 +75,7 @@ python -m app.explain_sentences
 python -m app/rag_sentences
 ```
 
-**Run application**
+# Run application
 ```bash
 python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
 
@@ -89,7 +89,7 @@ optional arguments:
     --no_log # If called, the chatbot conversation won't be saved.
 ```
 
-**Clean the cache files**
+# Clean the cache files
 
 ```bash 
 bash clean_cache.sh
