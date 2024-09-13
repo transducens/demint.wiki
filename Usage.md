@@ -45,6 +45,7 @@ bash run_pipeline.sh
 ```
 
 ### Option 2
+**Extract audio**
 ```bash
 # Extract audio from a video file.
 # From assets/videos/ to assets/audios/
@@ -61,8 +62,10 @@ options:
                         Path to the directory containing the input video files.
   -ad AUDIO_DIRECTORY, --audio_directory AUDIO_DIRECTORY
                         Path to the directory where the output audio files will be saved.
+```
 
-
+**Diarize audio**
+```bash
 # Diarize an audio file or a directory of audio files.
 # From assets/audios/ to cache/diarized_audios/
 usage: diarize_audio.py [-h] [-af AUDIO_FILE] [-ad AUDIO_DIRECTORY]
@@ -77,8 +80,10 @@ options:
   -sd SEGMENTS_DIRECTORY, --segments_directory SEGMENTS_DIRECTORY
                         Path to the output directory where all the diarized audios will
                         be saved.
+```
 
-
+**Transcribe audio**
+```bash
 # Transcribe the audio files of a directory.
 # From cache/diarized_audios/ to cache/diarized_transcripts/
 usage: whisper_speech.py [-h] [-ad AUDIO_DIRECTORY] [-tf TRANSCRIPT_FILE]
@@ -95,10 +100,11 @@ options:
   -td TRANSCRIPT_DIRECTORY, --transcript_directory TRANSCRIPT_DIRECTORY
                         Path to the directory where the output transcript files will be
                         saved.
+```
 
-
-# Prepare a sorted sentence collection from a transcript file or a directory of transcript
-files.
+**Prepare sentences collection**
+```bash
+# Prepare a sorted sentence collection from a transcript file or a directory of transcript files.
 # From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
 usage: prepare_sentences.py [-h] [-tf TRANSCRIPT_FILE] [-sf SENTENCES_FILE]
                             [-td TRANSCRIPT_DIRECTORY] [-sd SENTENCES_DIRECTORY]
@@ -114,8 +120,10 @@ options:
   -sd SENTENCES_DIRECTORY, --sentences_directory SENTENCES_DIRECTORY
                         Path to the directory where the output sentences collection files
                         will be saved.
+```
 
-
+**Obtain errant errors**
+```bash
 # Obtain errors from a sentences collection file.
 # From cache/raw_sorted_sentence_collection/ to cache/errant_all_evaluation/
 usage: obtain_errors.py [-h] [-sf SENTENCES_FILE] [-ef ERRANT_FILE]
@@ -133,8 +141,10 @@ options:
   -ed ERRANT_DIRECTORY, --errant_directory ERRANT_DIRECTORY
                         Path to the directory where the output errant evaluation files
                         will be saved.
+```
 
-
+**Explain obtained errors**
+```bash
 # Explain the obtained errors from the errant evaluation files.
 # From cache/errant_all_evaluation/ to cache/explained_sentences/
 usage: explain_sentences.py [-h] [-ef ERRANT_FILE] [-xf EXPLAINED_FILE]
@@ -152,8 +162,10 @@ options:
   -xd EXPLAINED_DIRECTORY, --explained_directory EXPLAINED_DIRECTORY
                         Path to the directory where the output explained sentences files
                         will be saved.
+```
 
-
+**Get RAG data about the sentences**
+```bash
 # Get RAG (Retrieval-Augmented Generation) data for each sentence
 # From cache/explained_sentences/ to cache/rag_sentences/
 usage: rag_sentences.py [-h] [-xf EXPLAINED_FILE] [-rf RAG_FILE]
