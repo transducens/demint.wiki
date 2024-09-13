@@ -215,17 +215,23 @@ options:
 ```
 
 # Run application
+
+**Set the OPENAI key for GPT**
 ```bash
-python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
+export OPENAI_API_KEY="my_chatgpt_key_goes_here"
+```bash
 
-required arguments:
-    --conver {name_of_the_conversation}
 
-optional arguments:
-    -h, --help # Prints the help message
-    --speaker {speaker_name} # Sets what speaker you want to execute the conversation with
-    --port {server_port} # Sets the port for communication with the server
-    --no_log # If called, the chatbot conversation won't be saved.
+**Run chatbot**
+```bash
+usage: user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
+
+options:
+  -h, --help         show this help message and exit
+  --conver CONVER    The transcripted conversation to show. Default is diarization_result
+  --speaker SPEAKER  The speaker to show in the transcript. Default is All speakers.
+  --port PORT        The port in which the server will run. Default is 8000
+  --no_log           If the flag is called, the chatbot conversation will not save logs of the execution. Default is False.
 ```
 
 # Clean the cache files
