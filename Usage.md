@@ -46,33 +46,131 @@ bash run_pipeline.sh
 
 ### Option 2
 ```bash
-# Extract the audios
+# Extract audio from a video file.
 # From assets/videos/ to assets/audios/
-python -m app.extract_audio
+usage: extract_audio.py [-h] [-vf VIDEO_FILE] [-af AUDIO_FILE] [-vd VIDEO_DIRECTORY]
+                        [-ad AUDIO_DIRECTORY]
 
-# Diarize the audios
+options:
+  -h, --help            show this help message and exit
+  -vf VIDEO_FILE, --video_file VIDEO_FILE
+                        Path to where the input video file is located.
+  -af AUDIO_FILE, --audio_file AUDIO_FILE
+                        Path to where the output audio file will be saved.
+  -vd VIDEO_DIRECTORY, --video_directory VIDEO_DIRECTORY
+                        Path to the directory containing the input video files.
+  -ad AUDIO_DIRECTORY, --audio_directory AUDIO_DIRECTORY
+                        Path to the directory where the output audio files will be saved.
+
+
+# Diarize an audio file or a directory of audio files.
 # From assets/audios/ to cache/diarized_audios/
-python -m app.diarize_audio
+usage: diarize_audio.py [-h] [-af AUDIO_FILE] [-ad AUDIO_DIRECTORY]
+                        [-sd SEGMENTS_DIRECTORY]
 
-# Transcribe the audios
+options:
+  -h, --help            show this help message and exit
+  -af AUDIO_FILE, --audio_file AUDIO_FILE
+                        Path to where the input audio file is located.
+  -ad AUDIO_DIRECTORY, --audio_directory AUDIO_DIRECTORY
+                        Path to the input directory containing the audio files.
+  -sd SEGMENTS_DIRECTORY, --segments_directory SEGMENTS_DIRECTORY
+                        Path to the output directory where all the diarized audios will
+                        be saved.
+
+
+# Transcribe the audio files of a directory.
 # From cache/diarized_audios/ to cache/diarized_transcripts/
-python -m app.whisper_speech
+usage: whisper_speech.py [-h] [-ad AUDIO_DIRECTORY] [-tf TRANSCRIPT_FILE]
+                         [-aad ALL_AUDIOS_DIRECTORY] [-td TRANSCRIPT_DIRECTORY]
 
-# Extract the sentences of the transcript
+options:
+  -h, --help            show this help message and exit
+  -ad AUDIO_DIRECTORY, --audio_directory AUDIO_DIRECTORY
+                        Path to where the audio input directory of is located.
+  -tf TRANSCRIPT_FILE, --transcript_file TRANSCRIPT_FILE
+                        Path to where the output transcript file will be saved.
+  -aad ALL_AUDIOS_DIRECTORY, --all_audios_directory ALL_AUDIOS_DIRECTORY
+                        Path to the directory containing the input audio directories.
+  -td TRANSCRIPT_DIRECTORY, --transcript_directory TRANSCRIPT_DIRECTORY
+                        Path to the directory where the output transcript files will be
+                        saved.
+
+
+# Prepare a sorted sentence collection from a transcript file or a directory of transcript
+files.
 # From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
-python -m app.prepare_sentences
+usage: prepare_sentences.py [-h] [-tf TRANSCRIPT_FILE] [-sf SENTENCES_FILE]
+                            [-td TRANSCRIPT_DIRECTORY] [-sd SENTENCES_DIRECTORY]
 
-# Extract the errors from the sentences
+options:
+  -h, --help            show this help message and exit
+  -tf TRANSCRIPT_FILE, --transcript_file TRANSCRIPT_FILE
+                        Path to where the input transcript file is located.
+  -sf SENTENCES_FILE, --sentences_file SENTENCES_FILE
+                        Path to where the output sentences collection file will be saved.
+  -td TRANSCRIPT_DIRECTORY, --transcript_directory TRANSCRIPT_DIRECTORY
+                        Path to the directory containing the input transcript files.
+  -sd SENTENCES_DIRECTORY, --sentences_directory SENTENCES_DIRECTORY
+                        Path to the directory where the output sentences collection files
+                        will be saved.
+
+
+# Obtain errors from a sentences collection file.
 # From cache/raw_sorted_sentence_collection/ to cache/errant_all_evaluation/
-python -m app.obtain_errors
+usage: obtain_errors.py [-h] [-sf SENTENCES_FILE] [-ef ERRANT_FILE]
+                        [-sd SENTENCES_DIRECTORY] [-ed ERRANT_DIRECTORY]
 
-# Explain the errors for each sentence
+options:
+  -h, --help            show this help message and exit
+  -sf SENTENCES_FILE, --sentences_file SENTENCES_FILE
+                        Path to where the input sentences collection file is located.
+  -ef ERRANT_FILE, --errant_file ERRANT_FILE
+                        Path to where the output errant evaluation file will be saved.
+  -sd SENTENCES_DIRECTORY, --sentences_directory SENTENCES_DIRECTORY
+                        Path to the directory containing the input sentences collection
+                        files.
+  -ed ERRANT_DIRECTORY, --errant_directory ERRANT_DIRECTORY
+                        Path to the directory where the output errant evaluation files
+                        will be saved.
+
+
+# Explain the obtained errors from the errant evaluation files.
 # From cache/errant_all_evaluation/ to cache/explained_sentences/
-python -m app.explain_sentences
+usage: explain_sentences.py [-h] [-ef ERRANT_FILE] [-xf EXPLAINED_FILE]
+                            [-ed ERRANT_DIRECTORY] [-xd EXPLAINED_DIRECTORY]
 
-# Get RAG (Retrieval-Augmented Generation )data for each sentence
+options:
+  -h, --help            show this help message and exit
+  -ef ERRANT_FILE, --errant_file ERRANT_FILE
+                        Path to where the input errant evaluation file is located.
+  -xf EXPLAINED_FILE, --explained_file EXPLAINED_FILE
+                        Path to where the output explained sentences file will be saved.
+  -ed ERRANT_DIRECTORY, --errant_directory ERRANT_DIRECTORY
+                        Path to the directory containing the input errant evaluation
+                        files.
+  -xd EXPLAINED_DIRECTORY, --explained_directory EXPLAINED_DIRECTORY
+                        Path to the directory where the output explained sentences files
+                        will be saved.
+
+
+# Get RAG (Retrieval-Augmented Generation) data for each sentence
 # From cache/explained_sentences/ to cache/rag_sentences/
-python -m app/rag_sentences
+usage: rag_sentences.py [-h] [-xf EXPLAINED_FILE] [-rf RAG_FILE]
+                        [-xd EXPLAINED_DIRECTORY] [-rd RAG_DIRECTORY]
+
+options:
+  -h, --help            show this help message and exit
+  -xf EXPLAINED_FILE, --explained_file EXPLAINED_FILE
+                        Path to where the input explained sentences file is located.
+  -rf RAG_FILE, --rag_file RAG_FILE
+                        Path to where the output rag sentences file will be saved.
+  -xd EXPLAINED_DIRECTORY, --explained_directory EXPLAINED_DIRECTORY
+                        Path to the directory containing the input explained sentences
+                        files.
+  -rd RAG_DIRECTORY, --rag_directory RAG_DIRECTORY
+                        Path to the directory where the output rag sentences files will
+                        be saved.
 ```
 
 # Run application
