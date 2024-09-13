@@ -216,12 +216,33 @@ options:
 
 # Run application
 
+## Run kind teacher server
+**Create kind teacher environment**
+```bash
+conda env create -f environment.yml
+
+conda activate llamafactory_env
+
+bash init.sh
+```
+
+
+**Run kind teacher API server**
+```bash
+[CUDA_VISIBLE_DEVICES=0] llamafactory-cli api run_api_inference_1.yaml
+```
+
+## Run the chatbot application
+
+
 **Set the OPENAI key for GPT**
 ```bash
 export OPENAI_API_KEY="my_chatgpt_key_goes_here"
 ```
+(Port and address of the server can be modified in "kind_teacher_server/src/api.py")
 
 
+## Run chatbot server
 **Run chatbot**
 ```bash
 usage: user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
