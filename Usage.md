@@ -9,13 +9,15 @@ Download directly the audio from YouTube (internally gets converted using ffmpeg
 **Download audio file**
 
 ```bash
-python app/audio_downloader.py
+usage: audio_downloader.py [-h] -u URL [-n NAME]
 
-required arguments:
-    --url {url_from_youtube}
+Description of your script
 
-optional arguments:
-    --name {name_output_file_without_extension}
+options:
+  -h, --help            show this help message and exit
+  -u URL, --url URL     URL of the video to download
+  -n NAME, --name NAME  Name set to the downloaded video file
+
 ```
 
 ### Option 2
