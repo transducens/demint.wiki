@@ -219,7 +219,7 @@ options:
 **Set the OPENAI key for GPT**
 ```bash
 export OPENAI_API_KEY="my_chatgpt_key_goes_here"
-```bash
+```
 
 
 **Run chatbot**
