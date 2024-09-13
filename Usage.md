@@ -23,18 +23,33 @@ Download the video from YouTube and store it in 'assets/videos/'. Then extract t
 
 **Download video file**
 ```bash
-python app/video_downloader.py
+usage: video_downloader.py [-h] -u URL [-n NAME]
 
-required arguments:
-    --url {url_from_youtube}
+Description of your script
 
-optional arguments:
-    --name {name_output_file_without_extension}
+options:
+  -h, --help            show this help message and exit
+  -u URL, --url URL     URL of the video to download
+  -n NAME, --name NAME  Name set to the downloaded video file
 ```
 
 **Extract audio**
 ```bash
-python app/extract_audio.py
+# Extract audio from a video file.
+# From assets/videos/ to assets/audios/
+usage: extract_audio.py [-h] [-vf VIDEO_FILE] [-af AUDIO_FILE] [-vd VIDEO_DIRECTORY]
+                        [-ad AUDIO_DIRECTORY]
+
+options:
+  -h, --help            show this help message and exit
+  -vf VIDEO_FILE, --video_file VIDEO_FILE
+                        Path to where the input video file is located.
+  -af AUDIO_FILE, --audio_file AUDIO_FILE
+                        Path to where the output audio file will be saved.
+  -vd VIDEO_DIRECTORY, --video_directory VIDEO_DIRECTORY
+                        Path to the directory containing the input video files.
+  -ad AUDIO_DIRECTORY, --audio_directory AUDIO_DIRECTORY
+                        Path to the directory where the output audio files will be saved.
 ```
 
 ## Create cache files
@@ -45,6 +60,18 @@ bash run_pipeline.sh
 ```
 
 ### Option 2
+**Download audio from YouTube (optional)**
+```bash
+usage: video_downloader.py [-h] -u URL [-n NAME]
+
+Description of your script
+
+options:
+  -h, --help            show this help message and exit
+  -u URL, --url URL     URL of the video to download
+  -n NAME, --name NAME  Name set to the downloaded video file
+```
+
 **Extract audio**
 ```bash
 # Extract audio from a video file.
