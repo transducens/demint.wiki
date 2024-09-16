@@ -9,7 +9,7 @@ Download directly the audio from YouTube (internally gets converted using ffmpeg
 **Download audio file**
 
 ```bash
-usage: audio_downloader.py [-h] -u URL [-n NAME]
+usage: python -m app.audio_downloader [-h] -u URL [-n NAME]
 
 Description of your script
 
@@ -25,7 +25,7 @@ Download the video from YouTube and store it in 'assets/videos/'. Then extract t
 
 **Download video file**
 ```bash
-usage: video_downloader.py [-h] -u URL [-n NAME]
+usage: python -m app.video_downloader [-h] -u URL [-n NAME]
 
 Description of your script
 
@@ -39,7 +39,7 @@ options:
 ```bash
 # Extract audio from a video file.
 # From assets/videos/ to assets/audios/
-usage: extract_audio.py [-h] [-vf VIDEO_FILE] [-af AUDIO_FILE] [-vd VIDEO_DIRECTORY]
+usage: python -m app.extract_audio [-h] [-vf VIDEO_FILE] [-af AUDIO_FILE] [-vd VIDEO_DIRECTORY]
                         [-ad AUDIO_DIRECTORY]
 
 options:
@@ -64,7 +64,7 @@ bash run_pipeline.sh
 ### Option 2
 **Download audio from YouTube (optional)**
 ```bash
-usage: video_downloader.py [-h] -u URL [-n NAME]
+usage: python -m app.video_downloader [-h] -u URL [-n NAME]
 
 Description of your script
 
@@ -78,7 +78,7 @@ options:
 ```bash
 # Extract audio from a video file.
 # From assets/videos/ to assets/audios/
-usage: extract_audio.py [-h] [-vf VIDEO_FILE] [-af AUDIO_FILE] [-vd VIDEO_DIRECTORY]
+usage: python -m app.extract_audio [-h] [-vf VIDEO_FILE] [-af AUDIO_FILE] [-vd VIDEO_DIRECTORY]
                         [-ad AUDIO_DIRECTORY]
 
 options:
@@ -97,7 +97,7 @@ options:
 ```bash
 # Diarize an audio file or a directory of audio files.
 # From assets/audios/ to cache/diarized_audios/
-usage: diarize_audio.py [-h] [-af AUDIO_FILE] [-ad AUDIO_DIRECTORY]
+usage: python -m app.diarize_audio [-h] [-af AUDIO_FILE] [-ad AUDIO_DIRECTORY]
                         [-sd SEGMENTS_DIRECTORY]
 
 options:
@@ -115,7 +115,7 @@ options:
 ```bash
 # Transcribe the audio files of a directory.
 # From cache/diarized_audios/ to cache/diarized_transcripts/
-usage: whisper_speech.py [-h] [-ad AUDIO_DIRECTORY] [-tf TRANSCRIPT_FILE]
+usage: python -m app.whisper_speech [-h] [-ad AUDIO_DIRECTORY] [-tf TRANSCRIPT_FILE]
                          [-aad ALL_AUDIOS_DIRECTORY] [-td TRANSCRIPT_DIRECTORY]
 
 options:
@@ -135,7 +135,7 @@ options:
 ```bash
 # Prepare a sorted sentence collection from a transcript file or a directory of transcript files.
 # From cache/diarized_transcripts/ to cache/raw_sorted_sentence_collection/
-usage: prepare_sentences.py [-h] [-tf TRANSCRIPT_FILE] [-sf SENTENCES_FILE]
+usage: python -m app.prepare_sentences [-h] [-tf TRANSCRIPT_FILE] [-sf SENTENCES_FILE]
                             [-td TRANSCRIPT_DIRECTORY] [-sd SENTENCES_DIRECTORY]
 
 options:
@@ -155,7 +155,7 @@ options:
 ```bash
 # Obtain errors from a sentences collection file.
 # From cache/raw_sorted_sentence_collection/ to cache/errant_all_evaluation/
-usage: obtain_errors.py [-h] [-sf SENTENCES_FILE] [-ef ERRANT_FILE]
+usage: python -m app.obtain_errors [-h] [-sf SENTENCES_FILE] [-ef ERRANT_FILE]
                         [-sd SENTENCES_DIRECTORY] [-ed ERRANT_DIRECTORY]
 
 options:
@@ -176,7 +176,7 @@ options:
 ```bash
 # Explain the obtained errors from the errant evaluation files.
 # From cache/errant_all_evaluation/ to cache/explained_sentences/
-usage: explain_sentences.py [-h] [-ef ERRANT_FILE] [-xf EXPLAINED_FILE]
+usage: python -m app.explain_sentences [-h] [-ef ERRANT_FILE] [-xf EXPLAINED_FILE]
                             [-ed ERRANT_DIRECTORY] [-xd EXPLAINED_DIRECTORY]
 
 options:
@@ -197,7 +197,7 @@ options:
 ```bash
 # Get RAG (Retrieval-Augmented Generation) data for each sentence
 # From cache/explained_sentences/ to cache/rag_sentences/
-usage: rag_sentences.py [-h] [-xf EXPLAINED_FILE] [-rf RAG_FILE]
+usage: python -m app.rag_sentences [-h] [-xf EXPLAINED_FILE] [-rf RAG_FILE]
                         [-xd EXPLAINED_DIRECTORY] [-rd RAG_DIRECTORY]
 
 options:
@@ -244,7 +244,7 @@ export OPENAI_API_KEY="my_chatgpt_key_goes_here"
 
 **Run chatbot**
 ```bash
-usage: user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
+usage: python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
 
 options:
   -h, --help         show this help message and exit
