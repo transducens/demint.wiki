@@ -260,7 +260,7 @@ export OPENAI_API_KEY="my_chatgpt_key_goes_here"
 
 **Run chatbot**
 ```bash
-usage: python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log]
+usage: python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log] [--port_kind_teacher PORT_KIND_TEACHER] [--address_kind_teacher ADDRESS_KIND_TEACHER]
 
 options:
   -h, --help         show this help message and exit
@@ -268,6 +268,12 @@ options:
   --speaker SPEAKER  The speaker to show in the transcript. Default is All speakers.
   --port PORT        The port in which the server will run. Default is 8000
   --no_log           If the flag is called, the chatbot conversation will not save logs of the execution. Default is False.
+  --port_kind_teacher PORT_KIND_TEACHER
+                        The port in which the kind teacher will run. Default is 8000
+  --address_kind_teacher ADDRESS_KIND_TEACHER
+                        The address in which the kind teacher will run. Default is
+                        localhost
+
 ```
 
 # Clean the cache files
