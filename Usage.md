@@ -227,6 +227,16 @@ bash init.sh
 ```
 
 
+**Set parameters of kind teacher API server (optional)**
+```bash
+# Default 8000
+export KIND_TEACHER_PORT=8000
+
+# Default localhost
+export KIND_TEACHER_HOST="localhost"
+```
+
+
 **Run kind teacher API server**
 ```bash
 [CUDA_VISIBLE_DEVICES=0] llamafactory-cli api run_api_inference_1.yaml
