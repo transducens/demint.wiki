@@ -260,7 +260,13 @@ export OPENAI_API_KEY="my_chatgpt_key_goes_here"
 
 **Run chatbot**
 ```bash
-usage: python user_app.py [-h] --conver CONVER [--speaker SPEAKER] [--port PORT] [--no_log] [--port_kind_teacher PORT_KIND_TEACHER] [--address_kind_teacher ADDRESS_KIND_TEACHER]
+usage: python user_app.py [-h] \
+                           --conver CONVER \
+                          [--speaker SPEAKER] \ 
+                          [--port PORT] \ 
+                          [--no_log] \ 
+                          [--port_kind_teacher PORT_KIND_TEACHER] \ 
+                          [--address_kind_teacher ADDRESS_KIND_TEACHER]
 
 options:
   -h, --help         show this help message and exit
