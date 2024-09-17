@@ -241,6 +241,7 @@ export KIND_TEACHER_HOST="localhost"
 
 **Run kind teacher API server**
 ```bash
+# If you are not inside of the directory
 cd kind_teacher_server
 
 [CUDA_VISIBLE_DEVICES=0] llamafactory-cli api run_api_inference_1.yaml
