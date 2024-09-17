@@ -219,6 +219,8 @@ options:
 ## Run kind teacher server
 **Create kind teacher environment**
 ```bash
+cd kind_teacher_server
+
 conda env create -f environment.yml
 
 conda activate llamafactory_env
@@ -239,6 +241,8 @@ export KIND_TEACHER_HOST="localhost"
 
 **Run kind teacher API server**
 ```bash
+cd kind_teacher_server
+
 [CUDA_VISIBLE_DEVICES=0] llamafactory-cli api run_api_inference_1.yaml
 ```
 
