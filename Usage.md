@@ -237,6 +237,7 @@ export KIND_TEACHER_PORT=8000
 # Default localhost
 export KIND_TEACHER_HOST="localhost"
 ```
+(Port and address of the server can be modified manually in "kind_teacher_server/src/llamafactory/api/app.py")
 
 
 **Run kind teacher API server**
@@ -247,6 +248,7 @@ cd kind_teacher_server
 [CUDA_VISIBLE_DEVICES=0] llamafactory-cli api run_api_inference_1.yaml
 ```
 
+
 ## Run the chatbot application
 
 
@@ -254,7 +256,6 @@ cd kind_teacher_server
 ```bash
 export OPENAI_API_KEY="my_chatgpt_key_goes_here"
 ```
-(Port and address of the server can be modified in "kind_teacher_server/src/api.py")
 
 
 **Run chatbot**
